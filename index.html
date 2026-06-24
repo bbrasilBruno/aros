@@ -4,6 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aros — Automação de processos para clínicas</title>
+<meta name="description" content="A Aros automatiza contratos, cobranças e follow-ups da sua clínica, para que sua equipe foque em atender e fechar procedimentos. Sem robôs, com treinamento e acompanhamento.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.aros.com.br/">
+
+<!-- Open Graph / WhatsApp / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aros — Automação de processos para clínicas">
+<meta property="og:description" content="Contratos, cobranças e follow-ups rodando sozinhos — para que sua equipe foque em quem quer consultar e fechar procedimento.">
+<meta property="og:url" content="https://www.aros.com.br/">
+<meta property="og:site_name" content="Aros">
+<!-- TODO: trocar pela URL real da imagem de compartilhamento (1200x630px) antes de publicar -->
+<meta property="og:image" content="https://www.aros.com.br/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aros — Automação de processos para clínicas">
+<meta name="twitter:description" content="Contratos, cobranças e follow-ups rodando sozinhos para sua clínica.">
+<meta name="twitter:image" content="https://www.aros.com.br/og-image.jpg">
+
+<!-- Favicon: placeholder — substituir pelos arquivos reais da marca -->
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,9 +40,14 @@
   --amber: #EF9F27;
   --amber-dim: rgba(239,159,39,0.12);
   --amber-line: rgba(239,159,39,0.25);
+  --green: #4ADE80;
+  --red: #E5484D;
+  --red-text: #F0888C;
+  --red-dim: rgba(229,72,77,0.12);
+  --red-line: rgba(229,72,77,0.25);
   --white: #FFFFFF;
   --white-70: rgba(255,255,255,0.7);
-  --white-40: rgba(255,255,255,0.4);
+  --white-40: rgba(255,255,255,0.6);
   --white-15: rgba(255,255,255,0.15);
   --white-06: rgba(255,255,255,0.06);
 }
@@ -122,7 +153,13 @@ nav {
   pointer-events: none;
 }
 
-.hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+.hero-inner {
+  max-width: 1240px; margin: 0 auto; width: 100%; position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 620px) minmax(0, 420px);
+  gap: 48px;
+  align-items: center;
+}
 
 .hero-eyebrow {
   display: flex; align-items: center; gap: 12px;
@@ -132,25 +169,150 @@ nav {
 .hero-eyebrow-text { font-size: 11px; letter-spacing: 3px; color: var(--amber); text-transform: uppercase; font-weight: 400; }
 
 .hero-headline {
-  font-size: clamp(44px, 6vw, 80px);
+  font-size: clamp(38px, 5.2vw, 72px);
   font-weight: 200;
   line-height: 1.1;
   letter-spacing: -1px;
   margin-bottom: 32px;
-  max-width: 800px;
 }
 
 .hero-headline em { color: var(--amber); font-style: normal; }
 
 .hero-sub {
   font-size: 17px;
-  color: var(--white-40);
+  color: var(--white-70);
   max-width: 460px;
   line-height: 1.8;
   margin-bottom: 56px;
 }
 
-.hero-actions { display: flex; align-items: center; gap: 24px; }
+.hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+
+/* ── HERO FLOW PANEL ── */
+.hero-flow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.flow-card {
+  background: rgba(17, 28, 46, 0.55);
+  border: 1px solid var(--white-15);
+  border-radius: 12px;
+  padding: 18px 20px;
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: flowCardIn 0.6s ease forwards;
+}
+.flow-card:nth-child(1) { animation-delay: 0.1s; }
+.flow-card:nth-child(2) { animation-delay: 0.3s; margin-left: 28px; }
+.flow-card:nth-child(3) { animation-delay: 0.5s; }
+
+@keyframes flowCardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.flow-icon {
+  width: 38px; height: 38px;
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+  background: var(--amber-dim);
+  border: 1px solid var(--amber-line);
+  position: relative;
+}
+
+.flow-icon.is-done { background: rgba(74,222,128,0.12); border-color: rgba(74,222,128,0.3); }
+
+.flow-icon-pulse {
+  position: absolute;
+  inset: -1px;
+  border-radius: 9px;
+  border: 1px solid var(--amber);
+  opacity: 0;
+}
+.flow-card.is-active .flow-icon-pulse {
+  animation: flowIconPulse 1.6s ease-out infinite;
+}
+
+@keyframes flowIconPulse {
+  0% { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+
+.flow-body { flex: 1; min-width: 0; }
+.flow-label {
+  font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--amber); margin-bottom: 3px; font-weight: 400;
+}
+.flow-status { font-size: 13.5px; color: var(--white); display: flex; align-items: center; gap: 8px; }
+
+.flow-status-tag {
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--white-15);
+  color: var(--white-70);
+  white-space: nowrap;
+}
+.flow-status-tag.is-pending { color: var(--white-70); }
+.flow-status-tag.is-progress { color: var(--amber); border-color: var(--amber-line); background: var(--amber-dim); }
+.flow-status-tag.is-done { color: var(--green); border-color: rgba(74,222,128,0.3); background: rgba(74,222,128,0.1); }
+
+.flow-spinner {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid var(--amber-line);
+  border-top-color: var(--amber);
+  animation: flowSpin 0.8s linear infinite;
+  flex-shrink: 0;
+  display: none;
+}
+.flow-card.is-active .flow-spinner { display: inline-block; }
+
+@keyframes flowSpin { to { transform: rotate(360deg); } }
+
+.flow-connector {
+  width: 1px;
+  height: 14px;
+  background: var(--white-15);
+  margin-left: 38px;
+  position: relative;
+  overflow: hidden;
+}
+.flow-connector::after {
+  content: '';
+  position: absolute;
+  top: -100%; left: 0; right: 0;
+  height: 100%;
+  background: var(--amber);
+  animation: flowConnectorRun 4.5s ease-in-out infinite;
+}
+.flow-connector:nth-of-type(1)::after { animation-delay: 0s; }
+.flow-connector:nth-of-type(2)::after { animation-delay: 1.5s; }
+
+@keyframes flowConnectorRun {
+  0% { top: -100%; }
+  35% { top: -100%; }
+  55% { top: 100%; }
+  100% { top: 100%; }
+}
+
+.hero-flow-caption {
+  font-size: 12px;
+  color: var(--white-40);
+  letter-spacing: 0.3px;
+  margin-top: 6px;
+  padding-left: 4px;
+}
+
 
 .btn-primary {
   height: 48px; padding: 0 28px;
@@ -161,9 +323,14 @@ nav {
   transition: opacity 0.2s;
 }
 .btn-primary:hover { opacity: 0.85; }
+.btn-primary:focus-visible, .btn-text:focus-visible, .btn-wpp:focus-visible,
+.nav-cta:focus-visible, .nav-links a:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
 
 .btn-text {
-  color: var(--white-40); font-size: 14px;
+  color: var(--white-70); font-size: 14px;
   text-decoration: none; letter-spacing: 0.3px;
   display: flex; align-items: center; gap: 8px;
   transition: color 0.2s;
@@ -171,74 +338,6 @@ nav {
 .btn-text:hover { color: var(--white); }
 .btn-text-arrow { font-size: 16px; transition: transform 0.2s; }
 .btn-text:hover .btn-text-arrow { transform: translateX(4px); }
-
-/* HERO FLOATING BADGE */
-.hero-badge {
-  position: absolute;
-  right: 0; top: 50%;
-  transform: translateY(-50%);
-  display: flex; flex-direction: column; gap: 16px;
-}
-
-.badge-item {
-  background: rgba(17, 28, 46, 0.8);
-  border: 1px solid var(--white-15);
-  border-radius: 10px;
-  padding: 16px 20px;
-  backdrop-filter: blur(12px);
-  display: flex; align-items: center; gap: 14px;
-  animation: badgeFloat 6s ease-in-out infinite;
-}
-
-.badge-item:nth-child(2) { animation-delay: 2s; margin-left: 24px; }
-.badge-item:nth-child(3) { animation-delay: 4s; }
-
-@keyframes badgeFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-.badge-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--amber); flex-shrink: 0;
-  animation: dotBlink 3s ease-in-out infinite;
-}
-.badge-item:nth-child(2) .badge-dot { animation-delay: 1s; }
-.badge-item:nth-child(3) .badge-dot { animation-delay: 2s; }
-
-@keyframes dotBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
-}
-
-.badge-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--amber); }
-.badge-value { font-size: 13px; color: var(--white); margin-top: 2px; }
-
-/* PULSE RINGS */
-.pulse-wrap {
-  position: absolute;
-  right: 180px; top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-.pulse-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid rgba(239,159,39,0.1);
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  animation: pulseExpand 5s ease-out infinite;
-}
-.pulse-ring:nth-child(1) { width: 200px; height: 200px; animation-delay: 0s; }
-.pulse-ring:nth-child(2) { width: 340px; height: 340px; animation-delay: 1.2s; }
-.pulse-ring:nth-child(3) { width: 480px; height: 480px; animation-delay: 2.4s; }
-
-@keyframes pulseExpand {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
-  20% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
-}
 
 /* ── MARQUEE ── */
 .marquee-section {
@@ -258,7 +357,7 @@ nav {
 .marquee-item {
   display: flex; align-items: center; gap: 12px;
   font-size: 12px; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--white-40);
+  text-transform: uppercase; color: var(--white-70);
   white-space: nowrap; flex-shrink: 0;
 }
 
@@ -296,8 +395,83 @@ nav {
   flex-shrink: 0; margin-top: 6px;
   height: 40px;
 }
-.statement-point-text { font-size: 15px; color: var(--white-40); line-height: 1.7; }
+.statement-point-text { font-size: 15px; color: var(--white-70); line-height: 1.7; }
 .statement-point-text strong { color: var(--white); font-weight: 400; display: block; margin-bottom: 4px; }
+
+.statement-differentiator {
+  margin-top: 16px;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 36px 40px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -10px rgba(0,0,0,0.45);
+}
+.statement-differentiator::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 5px; height: 100%;
+  background: var(--amber);
+}
+.statement-differentiator-eyebrow {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--amber); font-weight: 400;
+  margin-bottom: 14px;
+  display: block;
+}
+.statement-differentiator-text {
+  font-size: 16px;
+  color: var(--navy);
+  line-height: 1.75;
+  font-weight: 400;
+}
+.statement-differentiator-text strong {
+  color: var(--navy);
+  font-weight: 600;
+  background: var(--amber-dim);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+/* ── RESULTADOS (NOVA SEÇÃO) ── */
+.resultados { padding: 96px 48px; border-bottom: 1px solid var(--white-06); background: var(--navy-1); }
+.resultados-inner { max-width: 1100px; margin: 0 auto; }
+.resultados-header { margin-bottom: 56px; max-width: 560px; }
+.resultados-eyebrow { font-size: 11px; letter-spacing: 3px; color: var(--green); text-transform: uppercase; margin-bottom: 16px; }
+.resultados-title { font-size: clamp(28px, 3.5vw, 42px); font-weight: 200; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 16px; }
+.resultados-title em { color: var(--green); font-style: normal; }
+.resultados-note { font-size: 13px; color: var(--white-40); line-height: 1.7; }
+
+.resultados-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--white-06);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.resultado-card { background: var(--navy); padding: 36px 28px; }
+.resultado-number {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 200;
+  color: var(--green);
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.resultado-label { font-size: 13px; color: var(--white-70); line-height: 1.6; }
+.resultado-placeholder-tag {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white-40);
+  border: 1px solid var(--white-15);
+  border-radius: 20px;
+  padding: 3px 10px;
+}
 
 /* ── SERVIÇOS ── */
 .servicos { padding: 120px 48px; }
@@ -313,7 +487,7 @@ nav {
 .servicos-eyebrow { font-size: 11px; letter-spacing: 3px; color: var(--amber); text-transform: uppercase; margin-bottom: 16px; }
 .servicos-title { font-size: clamp(32px, 4vw, 52px); font-weight: 200; letter-spacing: -0.5px; line-height: 1.1; }
 .servicos-title em { color: var(--amber); font-style: normal; }
-.servicos-desc { font-size: 15px; color: var(--white-40); max-width: 300px; line-height: 1.7; }
+.servicos-desc { font-size: 15px; color: var(--white-70); max-width: 300px; line-height: 1.7; }
 
 .servicos-list { display: flex; flex-direction: column; }
 
@@ -341,7 +515,7 @@ nav {
 }
 
 .servico-detail { display: flex; flex-direction: column; gap: 12px; }
-.servico-detail p { font-size: 14px; color: var(--white-40); line-height: 1.7; }
+.servico-detail p { font-size: 14px; color: var(--white-70); line-height: 1.7; }
 .servico-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .servico-tag {
   font-size: 11px; letter-spacing: 1px;
@@ -349,6 +523,38 @@ nav {
   border: 1px solid var(--amber-line);
   padding: 4px 10px; border-radius: 20px;
 }
+
+/* ── COMO FUNCIONA (NOVA SEÇÃO) ── */
+.processo { padding: 0 48px 120px; }
+.processo-inner { max-width: 1100px; margin: 0 auto; }
+.processo-header { margin-bottom: 64px; max-width: 560px; }
+.processo-eyebrow { font-size: 11px; letter-spacing: 3px; color: var(--amber); text-transform: uppercase; margin-bottom: 16px; }
+.processo-title { font-size: clamp(32px, 4vw, 52px); font-weight: 200; letter-spacing: -0.5px; line-height: 1.1; margin-bottom: 16px; }
+.processo-title em { color: var(--amber); font-style: normal; }
+.processo-desc { font-size: 15px; color: var(--white-70); line-height: 1.7; }
+
+.processo-steps { position: relative; display: flex; flex-direction: column; gap: 0; }
+.processo-step {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 32px;
+  padding: 36px 0;
+  border-top: 1px solid var(--white-06);
+  position: relative;
+}
+.processo-step:last-child { border-bottom: 1px solid var(--white-06); }
+.processo-step-marker {
+  width: 44px; height: 44px;
+  border: 1px solid var(--amber-line);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: var(--amber);
+  flex-shrink: 0;
+}
+.processo-step-content { display: flex; flex-direction: column; gap: 6px; }
+.processo-step-title { font-size: 19px; font-weight: 300; color: var(--white); letter-spacing: -0.2px; }
+.processo-step-desc { font-size: 14px; color: var(--white-70); line-height: 1.7; max-width: 560px; }
+.processo-step-time { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--amber); margin-top: 4px; }
 
 /* ── TREINAMENTO ── */
 .treinamento {
@@ -379,7 +585,7 @@ nav {
 
 .treinamento-label { font-size: 11px; letter-spacing: 3px; color: var(--amber); text-transform: uppercase; margin-bottom: 20px; }
 .treinamento-title { font-size: 32px; font-weight: 200; letter-spacing: -0.3px; line-height: 1.2; margin-bottom: 20px; }
-.treinamento-desc { font-size: 15px; color: var(--white-40); line-height: 1.8; }
+.treinamento-desc { font-size: 15px; color: var(--white-70); line-height: 1.8; }
 
 .treinamento-steps { display: flex; flex-direction: column; gap: 24px; justify-content: center; }
 
@@ -393,7 +599,7 @@ nav {
   flex-shrink: 0;
 }
 .t-content strong { font-size: 14px; font-weight: 400; color: var(--white); display: block; margin-bottom: 4px; }
-.t-content span { font-size: 13px; color: var(--white-40); line-height: 1.6; }
+.t-content span { font-size: 13px; color: var(--white-70); line-height: 1.6; }
 
 /* ── ANTES/DEPOIS ── */
 .contraste { padding: 120px 48px; border-top: 1px solid var(--white-06); }
@@ -408,7 +614,20 @@ nav {
 .contraste-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
 
 .contraste-col { padding: 48px; }
-.contraste-col-before { background: var(--navy-1); border-radius: 12px 0 0 12px; }
+.contraste-col-before {
+  background: var(--navy-1);
+  border-radius: 12px 0 0 12px;
+  border: 1px solid var(--red-line);
+  border-right: none;
+  position: relative;
+}
+.contraste-col-before::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; right: 0;
+  width: 2px;
+  background: var(--red);
+}
 .contraste-col-after {
   background: var(--navy-2);
   border-radius: 0 12px 12px 0;
@@ -428,7 +647,7 @@ nav {
   font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
   margin-bottom: 36px; display: flex; align-items: center; gap: 10px;
 }
-.col-label-before { color: var(--white-40); }
+.col-label-before { color: var(--red-text); }
 .col-label-after { color: var(--amber); }
 .col-label-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
@@ -436,7 +655,8 @@ nav {
 .contraste-item { display: flex; gap: 16px; align-items: flex-start; }
 .c-icon {
   width: 34px; height: 34px;
-  border: 1px solid var(--white-15);
+  background: var(--red-dim);
+  border: 1px solid var(--red-line);
   border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
   font-size: 15px; flex-shrink: 0;
@@ -450,7 +670,7 @@ nav {
   font-size: 15px; flex-shrink: 0;
 }
 .c-text strong { font-size: 14px; font-weight: 400; color: var(--white); display: block; margin-bottom: 4px; }
-.c-text span { font-size: 13px; color: var(--white-40); line-height: 1.6; }
+.c-text span { font-size: 13px; color: var(--white-70); line-height: 1.6; }
 
 /* ── PILARES ── */
 .pilares { padding: 120px 48px; border-top: 1px solid var(--white-06); }
@@ -473,7 +693,7 @@ nav {
 
 .pilar-num { font-size: 11px; letter-spacing: 2px; color: var(--amber); margin-bottom: 32px; font-weight: 400; }
 .pilar-title { font-size: 18px; font-weight: 300; margin-bottom: 14px; letter-spacing: -0.2px; }
-.pilar-desc { font-size: 13px; color: var(--white-40); line-height: 1.7; }
+.pilar-desc { font-size: 13px; color: var(--white-70); line-height: 1.7; }
 
 /* ── AVALIAÇÕES ── */
 .avaliacoes { padding: 120px 0; border-top: 1px solid var(--white-06); overflow: hidden; }
@@ -522,7 +742,7 @@ nav {
   border-radius: 50%;
   background: transparent;
   border: 1px solid var(--white-15);
-  color: var(--white-40);
+  color: var(--white-70);
   font-size: 16px;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
@@ -562,7 +782,7 @@ nav {
 }
 .cta-title em { color: var(--amber); font-style: normal; }
 
-.cta-desc { font-size: 16px; color: var(--white-40); line-height: 1.8; margin-bottom: 48px; }
+.cta-desc { font-size: 16px; color: var(--white-70); line-height: 1.8; margin-bottom: 48px; }
 
 .cta-actions { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 
@@ -576,7 +796,7 @@ nav {
 }
 .btn-wpp:hover { opacity: 0.85; }
 
-.cta-note { font-size: 12px; color: var(--white-40); letter-spacing: 0.5px; }
+.cta-note { font-size: 12px; color: var(--white-70); letter-spacing: 0.5px; }
 
 /* ── FOOTER ── */
 footer {
@@ -587,8 +807,8 @@ footer {
 
 .footer-logo { display: flex; align-items: center; gap: 8px; }
 .footer-tri { width:0; height:0; border-top:5px solid transparent; border-bottom:5px solid transparent; border-left:8px solid var(--amber); }
-.footer-word { font-size: 14px; font-weight: 200; letter-spacing: 4px; color: var(--white-40); }
-.footer-copy { font-size: 12px; color: var(--white-40); }
+.footer-word { font-size: 14px; font-weight: 200; letter-spacing: 4px; color: var(--white-70); }
+.footer-copy { font-size: 12px; color: var(--white-70); }
 
 /* ── ANIMATIONS ON SCROLL ── */
 .reveal {
@@ -598,14 +818,30 @@ footer {
 }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track { animation: none !important; }
+  * { transition-duration: 0.01ms !important; }
+}
+
 /* ── RESPONSIVE ── */
+@media (max-width: 1080px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 56px; }
+  .hero-flow { max-width: 480px; }
+}
+
+@media (max-width: 900px) {
+  .resultados-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 768px) {
   nav { padding: 0 20px; }
   .nav-links { display: none; }
   .nav-hamburger { display: flex !important; }
 
   .hero { padding: 100px 20px 72px; }
-  .hero-badge, .pulse-wrap { display: none; }
+  .hero-flow { order: -1; max-width: 100%; }
   .hero-headline { font-size: 36px; }
   .hero-sub { font-size: 15px; }
   .hero-actions { flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -614,17 +850,24 @@ footer {
   .statement { padding: 72px 20px; }
   .statement-inner { grid-template-columns: 1fr; gap: 40px; }
 
+  .resultados { padding: 64px 20px; }
+  .resultados-grid { grid-template-columns: 1fr; }
+
   .servicos { padding: 72px 20px; }
   .servicos-header { flex-direction: column; align-items: flex-start; gap: 20px; }
   .servico-row { grid-template-columns: 1fr; gap: 16px; }
   .servico-num { font-size: 11px; }
+
+  .processo { padding: 0 20px 72px; }
+  .processo-step { grid-template-columns: 1fr; gap: 16px; }
 
   .treinamento { padding: 0 20px 72px; }
   .treinamento-inner { grid-template-columns: 1fr; gap: 40px; padding: 36px 28px; }
 
   .contraste { padding: 72px 20px; }
   .contraste-cols { grid-template-columns: 1fr; gap: 12px; }
-  .contraste-col-before { border-radius: 12px; }
+  .contraste-col-before { border-radius: 12px; border: 1px solid var(--red-line); }
+  .contraste-col-before::before { display: none; }
   .contraste-col-after { border-radius: 12px; border-left: 1px solid var(--amber-line); }
   .contraste-col-after::before { display: none; }
 
@@ -654,71 +897,84 @@ footer {
   </a>
   <ul class="nav-links">
     <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#processo">Como funciona</a></li>
     <li><a href="#contraste">Antes e depois</a></li>
-    <li><a href="#pilares">Pilares</a></li>
     <li><a href="#avaliacoes">Avaliações</a></li>
-    <li><a href="https://wa.me/5541991665711?text=Olá!%20Quero%20saber%20como%20a%20Aros%20pode%20automatizar%20minha%20clínica." class="nav-cta" target="_blank">Falar com a Aros</a></li>
+    <li><a href="https://wa.me/5541991665711?text=Olá!%20Quero%20saber%20como%20a%20Aros%20pode%20automatizar%20minha%20clínica." class="nav-cta" target="_blank" rel="noopener">Falar com a Aros</a></li>
   </ul>
-  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+  <button class="nav-hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
     <span></span><span></span><span></span>
   </button>
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
   <a href="#servicos" onclick="closeMenu()">Serviços</a>
+  <a href="#processo" onclick="closeMenu()">Como funciona</a>
   <a href="#contraste" onclick="closeMenu()">Antes e depois</a>
-  <a href="#pilares" onclick="closeMenu()">Pilares</a>
   <a href="#avaliacoes" onclick="closeMenu()">Avaliações</a>
-  <a href="https://wa.me/5541991665711?text=Olá!%20Quero%20saber%20como%20a%20Aros%20pode%20automatizar%20minha%20clínica." onclick="closeMenu()" target="_blank">Falar com a Aros →</a>
+  <a href="https://wa.me/5541991665711?text=Olá!%20Quero%20saber%20como%20a%20Aros%20pode%20automatizar%20minha%20clínica." onclick="closeMenu()" target="_blank" rel="noopener">Falar com a Aros →</a>
 </div>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-glow"></div>
 
-  <div class="pulse-wrap">
-    <div class="pulse-ring"></div>
-    <div class="pulse-ring"></div>
-    <div class="pulse-ring"></div>
-  </div>
-
-  <div class="hero-badge">
-    <div class="badge-item">
-      <div class="badge-dot"></div>
-      <div>
-        <div class="badge-label">Contrato</div>
-        <div class="badge-value">Enviado automaticamente</div>
-      </div>
-    </div>
-    <div class="badge-item">
-      <div class="badge-dot"></div>
-      <div>
-        <div class="badge-label">Cobrança</div>
-        <div class="badge-value">Disparada após procedimento</div>
-      </div>
-    </div>
-    <div class="badge-item">
-      <div class="badge-dot"></div>
-      <div>
-        <div class="badge-label">Follow-up</div>
-        <div class="badge-value">Paciente respondeu ✓</div>
-      </div>
-    </div>
-  </div>
-
   <div class="hero-inner">
-    <div class="hero-eyebrow">
-      <div class="hero-eyebrow-line"></div>
-      <span class="hero-eyebrow-text">Automação de processos para clínicas</span>
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-text">Automação de processos para clínicas</span>
+      </div>
+      <h1 class="hero-headline">
+        Sua secretária não<br>precisa fazer tudo.<br>
+        <em>A Aros faz o resto.</em>
+      </h1>
+      <p class="hero-sub">Contratos, cobranças e follow-ups rodando sozinhos — para que sua equipe foque em quem quer consultar e fechar procedimento.</p>
+      <div class="hero-actions">
+        <a href="#contato" class="btn-primary">Quero automatizar minha clínica</a>
+        <a href="#servicos" class="btn-text">Ver os serviços <span class="btn-text-arrow">→</span></a>
+      </div>
     </div>
-    <h1 class="hero-headline">
-      Sua secretária não<br>precisa fazer tudo.<br>
-      <em>A Aros faz o resto.</em>
-    </h1>
-    <p class="hero-sub">Contratos, cobranças e follow-ups rodando sozinhos — para que sua equipe foque em quem quer consultar e fechar procedimento.</p>
-    <div class="hero-actions">
-      <a href="#contato" class="btn-primary">Quero automatizar minha clínica</a>
-      <a href="#servicos" class="btn-text">Ver os serviços <span class="btn-text-arrow">→</span></a>
+
+    <div class="hero-flow" aria-hidden="true">
+      <div class="flow-card is-active">
+        <div class="flow-icon">
+          📄
+          <div class="flow-icon-pulse"></div>
+        </div>
+        <div class="flow-body">
+          <div class="flow-label">Contrato</div>
+          <div class="flow-status">
+            <span class="flow-spinner"></span>
+            <span>Enviando para o paciente</span>
+          </div>
+        </div>
+        <span class="flow-status-tag is-progress">Em curso</span>
+      </div>
+
+      <div class="flow-connector"></div>
+
+      <div class="flow-card">
+        <div class="flow-icon">💳</div>
+        <div class="flow-body">
+          <div class="flow-label">Cobrança</div>
+          <div class="flow-status"><span>Disparada após o procedimento</span></div>
+        </div>
+        <span class="flow-status-tag is-pending">Agendada</span>
+      </div>
+
+      <div class="flow-connector"></div>
+
+      <div class="flow-card">
+        <div class="flow-icon is-done">✓</div>
+        <div class="flow-body">
+          <div class="flow-label">Follow-up</div>
+          <div class="flow-status"><span>Paciente respondeu</span></div>
+        </div>
+        <span class="flow-status-tag is-done">Concluído</span>
+      </div>
+
+      <div class="hero-flow-caption">Fluxo real rodando agora — sem ninguém tocar.</div>
     </div>
   </div>
 </section>
@@ -772,6 +1028,43 @@ footer {
           Processos documentados, fluxos ativos — a operação não para quando alguém falta.
         </div>
       </div>
+      <div class="statement-differentiator reveal">
+        <span class="statement-differentiator-eyebrow">O que nos diferencia</span>
+        <p class="statement-differentiator-text">A Aros não é um software que você precisa aprender a operar, nem uma agência genérica de automação. <strong>Cada fluxo é desenhado a partir da rotina real da sua clínica</strong> — e sua equipe sai treinada para confiar no sistema, não para temê-lo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="resultados" id="resultados">
+  <div class="resultados-inner">
+    <div class="resultados-header reveal">
+      <div class="resultados-eyebrow">Resultados</div>
+      <h2 class="resultados-title">O que muda na <em>prática</em>.</h2>
+      <p class="resultados-note">Números ilustrativos de referência — assim que sua clínica estiver em operação, atualizamos com os seus próprios resultados.</p>
+    </div>
+    <div class="resultados-grid">
+      <div class="resultado-card reveal">
+        <div class="resultado-number">−35%</div>
+        <div class="resultado-label">em inadimplência, com cobrança automática no momento certo</div>
+        <span class="resultado-placeholder-tag">Exemplo</span>
+      </div>
+      <div class="resultado-card reveal">
+        <div class="resultado-number">12h</div>
+        <div class="resultado-label">por semana devolvidas à equipe, antes gastas em tarefas manuais</div>
+        <span class="resultado-placeholder-tag">Exemplo</span>
+      </div>
+      <div class="resultado-card reveal">
+        <div class="resultado-number">100%</div>
+        <div class="resultado-label">dos contratos enviados sem depender de alguém lembrar</div>
+        <span class="resultado-placeholder-tag">Exemplo</span>
+      </div>
+      <div class="resultado-card reveal">
+        <div class="resultado-number">+22%</div>
+        <div class="resultado-label">de pacientes reativados via follow-up automático</div>
+        <span class="resultado-placeholder-tag">Exemplo</span>
+      </div>
     </div>
   </div>
 </section>
@@ -782,9 +1075,9 @@ footer {
     <div class="servicos-header">
       <div>
         <div class="servicos-eyebrow">O que fazemos</div>
-        <h2 class="servicos-title">Três fluxos.<br><em>Operação inteira.</em></h2>
+        <h2 class="servicos-title">Automações para<br><em>começar na sua clínica</em>.</h2>
       </div>
-      <p class="servicos-desc">Processos que eliminam o operacional repetitivo e liberam sua equipe para o que gera receita.</p>
+      <p class="servicos-desc">Estes são os fluxos com que a maioria das clínicas começa — outros entram conforme a operação cresce.</p>
     </div>
 
     <div class="servicos-list">
@@ -824,6 +1117,59 @@ footer {
             <span class="servico-tag">Reativação</span>
             <span class="servico-tag">Satisfação</span>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="processo" id="processo">
+  <div class="processo-inner">
+    <div class="processo-header reveal">
+      <div class="processo-eyebrow">Como funciona</div>
+      <h2 class="processo-title">Do diagnóstico ao <em>piloto automático</em>.</h2>
+      <p class="processo-desc">Sem implementação às escuras. Você acompanha cada etapa antes de qualquer fluxo entrar no ar.</p>
+    </div>
+    <div class="processo-steps">
+      <div class="processo-step reveal">
+        <div class="processo-step-marker">01</div>
+        <div class="processo-step-content">
+          <div class="processo-step-title">Diagnóstico da rotina</div>
+          <p class="processo-step-desc">Mapeamos os processos da sua clínica hoje: onde a equipe perde mais tempo, onde estão os erros recorrentes e o que já funciona bem e não deve mudar.</p>
+          <span class="processo-step-time">Conversa inicial via WhatsApp ou chamada</span>
+        </div>
+      </div>
+      <div class="processo-step reveal">
+        <div class="processo-step-marker">02</div>
+        <div class="processo-step-content">
+          <div class="processo-step-title">Desenho dos fluxos</div>
+          <p class="processo-step-desc">Definimos juntos quais automações entram primeiro — contrato, cobrança ou follow-up — priorizando o que gera resultado mais rápido para sua clínica.</p>
+          <span class="processo-step-time">Proposta personalizada, sem modelo fechado</span>
+        </div>
+      </div>
+      <div class="processo-step reveal">
+        <div class="processo-step-marker">03</div>
+        <div class="processo-step-content">
+          <div class="processo-step-title">Implementação</div>
+          <p class="processo-step-desc">Configuramos os fluxos dentro das ferramentas que sua clínica já usa, sem trocar de sistema nem interromper o atendimento.</p>
+          <span class="processo-step-time">Acompanhamento direto da Aros</span>
+        </div>
+      </div>
+      <div class="processo-step reveal">
+        <div class="processo-step-marker">04</div>
+        <div class="processo-step-content">
+          <div class="processo-step-title">Treinamento da equipe</div>
+          <p class="processo-step-desc">Sua equipe aprende a acompanhar os fluxos no dia a dia — sem precisar entender de tecnologia para confiar no que está rodando.</p>
+          <span class="processo-step-time">Sessões práticas com a equipe da clínica</span>
+        </div>
+      </div>
+      <div class="processo-step reveal">
+        <div class="processo-step-marker">05</div>
+        <div class="processo-step-content">
+          <div class="processo-step-title">Acompanhamento contínuo</div>
+          <p class="processo-step-desc">A Aros continua presente para ajustar fluxos, resolver dúvidas e propor novas automações conforme a clínica cresce.</p>
+          <span class="processo-step-time">Suporte permanente, não só na entrega</span>
         </div>
       </div>
     </div>
@@ -951,7 +1297,7 @@ footer {
       <div class="pilar reveal">
         <div class="pilar-num">03</div>
         <div class="pilar-title">Parceria real</div>
-        <p class="pilar-desc">Não entregamos e sumimos. A Aros acompanha, monitora e evolui junto com a clínica — adicionando novos fluxos conforme a operação cresce.</p>
+        <p class="pilar-desc">Não entregamos e sumimos. A Aros acompanha, monitora e evolui junto com a clínica — adicionando novos fluxos conforme a operação cresce. Diferente de um software genérico, cada fluxo é construído sob medida para a sua rotina.</p>
       </div>
     </div>
   </div>
@@ -966,9 +1312,9 @@ footer {
 
   <div class="carousel-outer">
     <div class="carousel-wrap">
-      <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-track" id="carouselTrack" role="region" aria-label="Depoimentos de clientes" aria-live="polite">
         <div class="aval-card">
-          <div class="aval-stars">★★★★★</div>
+          <div class="aval-stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
           <p class="aval-quote">"Minha secretária passava horas enviando contratos manualmente. Hoje chega automático para o paciente assim que agenda. Ela agora tem tempo para atender quem quer fechar procedimento."</p>
           <div class="aval-author">
             <div class="aval-name">Dr. Ricardo M.</div>
@@ -976,7 +1322,7 @@ footer {
           </div>
         </div>
         <div class="aval-card">
-          <div class="aval-stars">★★★★★</div>
+          <div class="aval-stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
           <p class="aval-quote">"A cobrança automática mudou tudo. Antes era constrangedor cobrar pessoalmente. Hoje o sistema envia, lembra e confirma. Reduzi inadimplência sem prejudicar o relacionamento."</p>
           <div class="aval-author">
             <div class="aval-name">Dra. Fernanda L.</div>
@@ -984,7 +1330,7 @@ footer {
           </div>
         </div>
         <div class="aval-card">
-          <div class="aval-stars">★★★★★</div>
+          <div class="aval-stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
           <p class="aval-quote">"O follow-up automático trouxe pacientes que tinham sumido há meses. Nem sabia que estava perdendo tanto com isso. A clínica cresceu sem precisar contratar mais ninguém."</p>
           <div class="aval-author">
             <div class="aval-name">Dr. André S.</div>
@@ -992,7 +1338,7 @@ footer {
           </div>
         </div>
         <div class="aval-card">
-          <div class="aval-stars">★★★★★</div>
+          <div class="aval-stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
           <p class="aval-quote">"Antes dependíamos de uma pessoa para lembrar de tudo. Quando ela faltava, tudo atrasava. Hoje os processos rodam sozinhos. A clínica funciona igual independente de quem está."</p>
           <div class="aval-author">
             <div class="aval-name">Dra. Camila R.</div>
@@ -1000,7 +1346,7 @@ footer {
           </div>
         </div>
         <div class="aval-card">
-          <div class="aval-stars">★★★★★</div>
+          <div class="aval-stars" aria-label="Avaliação 5 de 5 estrelas">★★★★★</div>
           <p class="aval-quote">"O treinamento fez toda a diferença. Não adianta ter a automação e a equipe não saber usar. A Aros ficou do lado até tudo estar rodando com confiança."</p>
           <div class="aval-author">
             <div class="aval-name">Dr. Paulo H.</div>
@@ -1011,9 +1357,9 @@ footer {
     </div>
 
     <div class="carousel-controls">
-      <button class="carousel-btn" id="prevBtn">←</button>
-      <div class="carousel-dots" id="carouselDots"></div>
-      <button class="carousel-btn" id="nextBtn">→</button>
+      <button class="carousel-btn" id="prevBtn" aria-label="Depoimento anterior">←</button>
+      <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Selecionar depoimento"></div>
+      <button class="carousel-btn" id="nextBtn" aria-label="Próximo depoimento">→</button>
     </div>
   </div>
 </section>
@@ -1026,7 +1372,7 @@ footer {
     <h2 class="cta-title reveal">Sua clínica no<br><em>piloto automático.</em></h2>
     <p class="cta-desc reveal">Fale com a Aros e descubra quais processos da sua clínica podem começar a rodar sozinhos esta semana. Sem compromisso, sem contrato longo.</p>
     <div class="cta-actions reveal">
-      <a href="https://wa.me/5541991665711?text=Olá!%20Quero%20saber%20como%20a%20Aros%20pode%20automatizar%20minha%20clínica." class="btn-wpp" target="_blank">
+      <a href="https://wa.me/5541991665711?text=Olá!%20Quero%20saber%20como%20a%20Aros%20pode%20automatizar%20minha%20clínica." class="btn-wpp" target="_blank" rel="noopener">
         Falar com a Aros no WhatsApp
       </a>
       <span class="cta-note">Sem compromisso · Resposta em até 24h · Sem robôs</span>
@@ -1044,6 +1390,54 @@ footer {
 </footer>
 
 <script>
+// HERO FLOW PANEL — cicla os estados (pendente → em curso → concluído)
+(function () {
+  const cards = document.querySelectorAll('.hero-flow .flow-card');
+  if (!cards.length) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+
+  const STATUS = {
+    pending:  { tag: 'is-pending',  label: 'Agendada',  icon: false, spinner: false },
+    progress: { tag: 'is-progress', label: 'Em curso',  icon: false, spinner: true  },
+    done:     { tag: 'is-done',     label: 'Concluído', icon: true,  spinner: false }
+  };
+
+  const texts = [
+    ['Enviando para o paciente', 'Aguardando início', 'Paciente respondeu'],
+    ['Contrato assinado', 'Disparada após o procedimento', 'Reativação enviada'],
+    ['Aguardando próximo agendamento', 'Pagamento confirmado', 'Pesquisa de satisfação enviada']
+  ];
+
+  let step = 0;
+
+  function applyState(card, stateKey, text) {
+    const tag = card.querySelector('.flow-status-tag');
+    const icon = card.querySelector('.flow-icon');
+    const statusText = card.querySelector('.flow-status span:last-child');
+    const state = STATUS[stateKey];
+
+    card.classList.toggle('is-active', stateKey === 'progress');
+    tag.className = 'flow-status-tag ' + state.tag;
+    tag.textContent = state.label;
+    icon.classList.toggle('is-done', state.icon);
+    if (statusText) statusText.textContent = text;
+  }
+
+  function tick() {
+    const order = ['pending', 'progress', 'done'];
+    cards.forEach((card, i) => {
+      const stateKey = order[(step + i) % 3];
+      const textRow = texts[(step) % texts.length];
+      applyState(card, stateKey, textRow[i]);
+    });
+    step = (step + 1) % 3;
+  }
+
+  tick();
+  setInterval(tick, 2800);
+})();
+
 // REVEAL ON SCROLL
 const reveals = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
@@ -1059,10 +1453,16 @@ reveals.forEach(el => observer.observe(el));
 // HAMBURGER
 const hamburger = document.getElementById('hamburger');
 const mobileMenu = document.getElementById('mobileMenu');
-hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
-function closeMenu() { mobileMenu.classList.remove('open'); }
+hamburger.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+});
+function closeMenu() {
+  mobileMenu.classList.remove('open');
+  hamburger.setAttribute('aria-expanded', 'false');
+}
 document.addEventListener('click', e => {
-  if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) mobileMenu.classList.remove('open');
+  if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) closeMenu();
 });
 
 // CAROUSEL
@@ -1083,13 +1483,19 @@ function buildDots() {
   for (let i = 0; i < total(); i++) {
     const d = document.createElement('button');
     d.className = 'carousel-dot' + (i === current ? ' active' : '');
+    d.setAttribute('role', 'tab');
+    d.setAttribute('aria-label', `Ir para depoimento ${i + 1}`);
+    d.setAttribute('aria-selected', i === current ? 'true' : 'false');
     d.addEventListener('click', () => { goTo(i); resetTimer(); });
     dots.appendChild(d);
   }
 }
 
 function updateDots() {
-  dots.querySelectorAll('.carousel-dot').forEach((d,i) => d.classList.toggle('active', i === current));
+  dots.querySelectorAll('.carousel-dot').forEach((d,i) => {
+    d.classList.toggle('active', i === current);
+    d.setAttribute('aria-selected', i === current ? 'true' : 'false');
+  });
 }
 
 function goTo(i) {
@@ -1098,7 +1504,11 @@ function goTo(i) {
   updateDots();
 }
 
-function resetTimer() { clearInterval(timer); timer = setInterval(() => goTo(current + 1), 4000); }
+function resetTimer() {
+  clearInterval(timer);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  timer = setInterval(() => goTo(current + 1), 4000);
+}
 
 prev.addEventListener('click', () => { goTo(current - 1); resetTimer(); });
 next.addEventListener('click', () => { goTo(current + 1); resetTimer(); });
